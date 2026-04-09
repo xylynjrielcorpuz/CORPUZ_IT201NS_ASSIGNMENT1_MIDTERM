@@ -144,33 +144,42 @@ namespace CORPUZ_IT201NS_ASSIGNMENT1_MIDTERM
 
         private double ComputeSingle(double score, double total)
         {
-            if (score >= 0) // Validate that score is non-negative
+
+            try
             {
-                if (total > 0) // Validate that total is greater than zero to avoid division by zero
+                if (score >= 0) // Validate that score is non-negative
                 {
-                    if (score <= total) // Validate that score does not exceed total
+                    if (total > 0) // Validate that total is greater than zero to avoid division by zero
                     {
-                        return (score / total) * 60 + 40;
+                        if (score <= total) // Validate that score does not exceed total
+                        {
+                            return (score / total) * 60 + 40;
+                        }
+                        else
+                        {
+                            MessageBox.Show("Score cannot be greater than total.");
+                            return 0;
+                        }
                     }
                     else
                     {
-                        MessageBox.Show("Score cannot be greater than total.");
-                        return 0;
+                        throw new DivideByZeroException();
+
+
                     }
                 }
                 else
                 {
-                    MessageBox.Show("Total must be greater than zero.");
+                    MessageBox.Show("Score cannot be negative.");
                     return 0;
 
                 }
             }
-            else
+            catch (DivideByZeroException)
             {
-                MessageBox.Show("Score cannot be negative.");
+                MessageBox.Show("Total must be greater than 0.");
                 return 0;
-
-            }
+            } 
         }
 
         private void Prelim_Computation()
